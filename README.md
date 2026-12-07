@@ -1,182 +1,198 @@
 # UNIVERSAL AI LEARNING
 
-**Powered by VIDYA × VIGYAN**
+**Powered by VIDYA × VIGYAN**  
+*Think. Build. Innovate. — A Step Towards Viksit Bharat.*
 
-A cross-platform AI-powered learning, document intelligence, examination preparation, smart study planning, motivation, and administration ecosystem across **Web** and **Native Android**, backed by one **Node.js + Express + Prisma + MySQL 8** modular monolith (`/api/v1`).
+A cross-platform AI-powered learning, document intelligence, examination preparation, smart study planning, and analytics ecosystem across **Web** (React + Vite) and **Android** (React Native + Expo), backed by one **Node.js + Express + Prisma + MySQL 8** modular monolith (`/api/v1`).
 
 ---
 
-## 1. Repository Structure
+## 1. Key Features
+
+* **Personalized Student Dashboard:** Mountain-summit welcome banner connected to student profile, exam countdown, daily AI motivation, lecture resume, and analytics.
+* **AI Learning Workspace:** AI Doubt Tutor (Hindi/English + image support), Multi-format AI Notes (Detailed, Short, Revision, Formula Sheets), Visual Mind Maps, SM-2 Flashcards, AI Quizzes, RAG Document Chat, and Lecture-to-Notes Speech-to-Text fallback.
+* **Lecture Classroom & Integrations:** Compliance-safe Physics Wallah (PW) batch/subject/chapter organization, smart study timer, YouTube metadata/captions import, and authorized PDF/DOCX/PPTX/TXT/Image OCR ingestion.
+* **Examination Preparation Engine:** Configurable exam tracks, Question Bank & AI Question Generator, Daily Practice Problems (DPP), server-timed Mock Tests, Mistake Bank, and Performance Analytics.
+* **Smart Study Planner & Engagement:** Daily/weekly/monthly schedules, adaptive rescheduling, SM-2 revision queue, weak-topic detection, streaks, achievements, notifications, and admin controls.
+* **Multi-Format Exports:** Export study materials to selectable-text PDF, DOCX, and PPTX documents.
+
+---
+
+## 2. Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| **Web Frontend** | React 19, Vite 6, TypeScript, Tailwind CSS v4, Recharts, KaTeX |
+| **Mobile App** | React Native 0.76, Expo SDK 52, Expo Router 4, Expo SecureStore |
+| **Backend API** | Node.js (v20+ / v22 LTS in `.nvmrc`), Express 4, TypeScript, Zod, Pino, Helmet |
+| **Database & ORM** | MySQL 8, Prisma 6 (`10` migrations) |
+| **AI Engine** | Centralized multi-provider router supporting **Gemini**, **Groq**, and **OpenRouter** *(with caching, rate-limit failover, and budget guards)* |
+| **Testing & CI** | Vitest, Supertest, Playwright, GitHub Actions (`.github/workflows/ci.yml`) |
+
+---
+
+## 3. Repository Structure
 
 ```text
 UNIVERSAL-AI-LEARNING/
 ├── apps/
-│   ├── server/          # Express + TypeScript REST API (/api/v1) & Prisma MySQL 8 ORM
-│   ├── web/             # React 19 + Vite + TypeScript + Tailwind CSS v4 + Recharts
-│   └── mobile/          # React Native + Expo SDK 52 + Expo Router (Native Android)
+│   ├── server/              # Express REST API (/api/v1), Prisma schema & migrations
+│   ├── web/                 # React + Vite web application
+│   └── mobile/              # React Native + Expo Android application
 ├── packages/
-│   └── shared/          # @universal-ai-learning/shared brand tokens & DTO contracts
+│   └── shared/              # @universal-ai-learning/shared types, brand tokens & sanitizers
+├── docs/                    # Architecture, DB design, API contracts, security & feature specs
 ├── scripts/
-│   └── dev.mjs          # Unified root development launcher (`npm run dev`)
-├── docs/                # Architecture, DB design, API contracts, security & setup docs
-├── tests/e2e/           # Playwright browser E2E suite
-├── .env.example         # Safe environment variable template
-└── package.json         # npm workspaces root configuration
+│   └── dev.mjs              # Unified local dev launcher (`npm run dev`)
+├── tests/e2e/               # Playwright browser E2E suite
+├── .github/workflows/       # GitHub Actions CI pipeline
+├── .env.example             # Safe environment variable template (no real secrets)
+├── vercel.json              # Vercel monorepo frontend deployment config
+├── render.yaml              # Render Blueprint backend deployment config
+├── DEPLOYMENT.md            # Step-by-step Vercel + Render + Cloud MySQL guide
+└── package.json             # npm workspaces root configuration
 ```
 
 ---
 
-## 2. Required Software (Windows)
+## 4. Local Development Setup (Windows PowerShell)
 
-1. **Node.js:** `>= 20.0.0` (verified on Node v25.x)
-2. **Package Manager:** `npm` `>= 10.0.0` (workspaces configured in root `package.json`)
-3. **Database:** **MySQL Server 8.0+** (running locally on port `3306` or remote instance)
-4. **Android Testing (Optional):** Android Studio Emulator (`API 33+`) or **Expo Go**, plus EAS CLI (`npx eas-cli`) for APK/AAB builds
+### Prerequisites
+1. **Node.js** `>= 20.0.0` (Node 22 LTS configured in `.nvmrc`) and **npm** `>= 10.0.0`
+2. **MySQL Server 8.0+** running locally on port `3306`
+3. *(Optional)* **Android Studio Emulator** or **Expo Go** for mobile testing
 
----
-
-## 3. Initial Setup & Installation on Windows
-
-Run from the repository root (`UNIVERSAL-AI-LEARNING`):
+### Installation & Database Initialization
+Run from the repository root:
 
 ```powershell
-# 1. Install all workspace dependencies
+# 1. Install dependencies across all workspaces
 npm install
 
 # 2. Build shared contracts package
 npm run build:shared
 
-# 3. Validate & generate Prisma Client for MySQL 8
-npm run prisma:generate
+# 3. Create your private .env from the safe template
+Copy-Item .env.example .env
 ```
 
----
-
-## 4. MySQL 8 Database Setup & Prisma Migrations
-
-1. Ensure your local **MySQL 8.0** Windows service (`MySQL80`) is started.
-2. Create the database in MySQL Workbench or `mysql` shell:
-
+Create your local MySQL database:
 ```sql
 CREATE DATABASE IF NOT EXISTS universal_ai_learning
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 ```
 
-3. Create `.env` from `.env.example` and configure `DATABASE_URL` with your MySQL username and password:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Example `DATABASE_URL` in `.env`:
-
+Update `DATABASE_URL` and your server-side AI keys in `.env` (never commit `.env`):
 ```env
-DATABASE_URL="mysql://YOUR_MYSQL_USER:YOUR_MYSQL_PASSWORD@localhost:3306/universal_ai_learning"
+DATABASE_URL="mysql://your_mysql_user:your_mysql_password@localhost:3306/universal_ai_learning"
 ```
 
-4. Apply migrations and run the idempotent seed script:
-
+Generate Prisma Client, apply migrations, and seed initial reference data:
 ```powershell
+npm run prisma:generate
 npm run prisma:migrate:deploy
 npm run prisma:seed
 ```
 
-> Use `npm run prisma:migrate:dev` during schema development if creating new migrations.
-
----
-
-## 5. Starting the Applications
-
-### Option A — Unified Root Startup (Backend + Web together)
+### Start Development Servers
 ```powershell
+# Unified startup (Backend :5000 + Web :5173)
 npm run dev
 ```
-
-### Option B — Separate PowerShell Terminals
+Or run individually:
 ```powershell
-# Terminal 1 — Backend API (default PORT=5000 -> http://localhost:5000/api/v1)
-npm run dev:server
-
-# Terminal 2 — Web Frontend (Vite -> http://localhost:5173)
-npm run dev:web
-
-# Terminal 3 — Native Android / Expo CLI
-npm run dev:mobile
+npm run dev:server   # Backend API -> http://localhost:5000/api/v1
+npm run dev:web      # Web App     -> http://localhost:5173
+npm run dev:mobile   # Expo Mobile -> Android Emulator / Expo Go
 ```
 
-### Key Local URLs
-- **Web Application:** `http://localhost:5173`
-- **Backend API Base:** `http://localhost:5000/api/v1`
-- **Backend Health Check:** `http://localhost:5000/api/v1/health`
-
-### Android Networking Rules
-- **Android Emulator:** Uses `http://10.0.2.2:5000/api/v1` by default in development.
-- **Physical Android Device on LAN:** Set `EXPO_PUBLIC_API_BASE_URL=http://<YOUR_PC_LAN_IP>:5000/api/v1` before running `npm run dev:mobile`.
-- **Production Builds:** `EXPO_PUBLIC_API_BASE_URL` **must** be set to a deployed `https://` API URL (non-dev builds throw an error if omitted).
+### Local URLs & Android Networking
+* **Web App:** `http://localhost:5173`
+* **Backend API:** `http://localhost:5000/api/v1`
+* **Health Check:** `http://localhost:5000/api/v1/health`
+* **Android Emulator:** Uses `http://10.0.2.2:5000/api/v1` in development.
+* **Physical Android Device:** Set `EXPO_PUBLIC_API_BASE_URL=http://<YOUR_PC_LAN_IP>:5000/api/v1` before starting Expo.
 
 ---
 
-## 6. Testing & Verification Commands
+## 5. AI Providers & Security Rules
+
+* All AI API keys (`GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`) live **strictly on the backend** (`apps/server`). Never put secret keys into `VITE_*` or `EXPO_PUBLIC_*` variables.
+* Never commit `.env`, `apps/server/.env`, `apps/mobile/google-services.json`, certificates, or `uploads/` (all excluded in `.gitignore`).
+* Paid models stay blocked by default (`AI_ALLOW_PAID_MODELS=false`) with per-user and global daily request caps.
+
+---
+
+## 6. Build, Typecheck & Testing Commands
 
 ```powershell
-# TypeScript checks across shared, server, web & mobile
+# Validate Prisma schema & check types across shared, server, web & mobile
+npm run prisma:validate
 npm run typecheck
 
-# Backend Vitest + Supertest suite & Mobile Vitest unit tests
-npm run test
-npm run test:server
-npm run test:mobile
+# Build shared, server (dist/), and web (apps/web/dist/)
+npm run build
 
-# Playwright Web E2E suite (start `npm run dev:web` on port 5173 first)
-npm run test:e2e
-
-# Prisma schema check
-npm run prisma:validate
+# Run automated tests
+npm test              # Server + Mobile Vitest suites
+npm run test:server   # Backend API & integration tests
+npm run test:mobile   # Mobile unit tests
+npm run test:e2e      # Playwright E2E suite (requires web + backend running)
 ```
 
 ---
 
-## 7. Production & Android Build Commands
+## 7. Production Deployment Summary (Vercel + Render + Cloud MySQL)
 
-```powershell
-# Build shared, server (dist/), and web (apps/web/dist/)
-npm run build
-npm run build:shared
-npm run build:server
-npm run build:web
-```
+See the full walkthrough in **[DEPLOYMENT.md](DEPLOYMENT.md)**.
 
-### Android APK / AAB Builds (Expo EAS)
-Configured in [apps/mobile/eas.json](file:///c:/Users/prana/OneDrive/Desktop/UNIVERSAL-AI-LEARNING/apps/mobile/eas.json) and [apps/mobile/app.json](file:///c:/Users/prana/OneDrive/Desktop/UNIVERSAL-AI-LEARNING/apps/mobile/app.json):
+### Backend — Render (`render.yaml`)
+* **Root Directory:** `.` *(repository root)*
+* **Build Command:**
+  ```text
+  npm ci --include=dev && npm run build:shared && npm --workspace=@universal-ai-learning/server run prisma:generate && npm run build:server
+  ```
+* **Start Command:**
+  ```text
+  npm --workspace=@universal-ai-learning/server run prisma:migrate:deploy && npm --workspace=@universal-ai-learning/server run start
+  ```
+* **Health Check Path:** `/api/v1/health`
+* **Required Render Env Vars:** `NODE_ENV=production`, `API_PREFIX=/api/v1`, `COOKIE_SECURE=true`, `DATABASE_URL` *(public MySQL URL from Railway/cloud host without quotes)*, `JWT_ACCESS_SECRET` *(32+ chars)*, `JWT_REFRESH_SECRET` *(32+ chars)*, `CORS_ORIGIN`, `WEB_APP_URL`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`.
+
+### Frontend — Vercel (`vercel.json`)
+* **Root Directory:** `.` *(repository root)*
+* **Install Command:** `npm ci`
+* **Build Command:** `npm run build:shared && npm --workspace=@universal-ai-learning/web run build`
+* **Output Directory:** `apps/web/dist`
+* **Required Vercel Env Vars:** `VITE_API_BASE_URL=https://<your-render-service>.onrender.com/api/v1`, `VITE_APP_NAME=UNIVERSAL AI LEARNING`, `VITE_BRAND_ATTRIBUTION=Powered by VIDYA × VIGYAN`.
+
+### Mobile Android Builds (Expo EAS)
+Configured in [apps/mobile/eas.json](apps/mobile/eas.json) and [apps/mobile/app.json](apps/mobile/app.json):
 ```powershell
 cd apps/mobile
-# Update EXPO_PUBLIC_API_BASE_URL in eas.json or EAS secrets to your HTTPS backend URL first
 npx eas-cli build --platform android --profile preview     # Internal APK
 npx eas-cli build --platform android --profile production  # Play Store AAB
 ```
 
 ---
 
-## 8. Common Troubleshooting (Windows)
+## 8. Common Troubleshooting
 
-- **`GET /api/v1/health` shows `database: "disconnected"` / `503 DATABASE_UNAVAILABLE`:** Verify MySQL 8 is running on port `3306`, `.env` exists at repo root (or `apps/server/.env`), and `DATABASE_URL` credentials match your local MySQL user. Run `npm run prisma:migrate:deploy` and `npm run prisma:seed`.
-- **`503 AI_NOT_CONFIGURED` on AI Tutor / Notes / Quizzes:** Set a valid `GEMINI_API_KEY` in `.env` (server-side only) and restart the backend server.
-- **`MISSING_FIREBASE` or Push / Email returning `NOT_CONFIGURED`:** Configure `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` for FCM HTTP v1 push, and `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` for SMTP email in `.env`.
-- **Playwright `net::ERR_CONNECTION_REFUSED at http://localhost:5173`:** Ensure `npm run dev:web` is running before executing `npm run test:e2e`.
-- **Shared type errors after editing `packages/shared`:** Re-run `npm run build:shared`.
+* **`503 DATABASE_UNAVAILABLE` / `/api/v1/health` shows `disconnected`:** Verify `DATABASE_URL` has no quotes or spaces, uses the public MySQL host (e.g. Railway `MYSQL_PUBLIC_URL`), and run `prisma:migrate:deploy` + `prisma:seed`.
+* **`503 AI_NOT_CONFIGURED`:** Set a valid `GEMINI_API_KEY`, `GROQ_API_KEY`, or `OPENROUTER_API_KEY` on the server and restart.
+* **Shared type errors after modifying `packages/shared`:** Re-run `npm run build:shared`.
 
 ---
 
-## 9. Production Deployment & Documentation Index
+## 9. Documentation Index
 
-- **Production Deployment Guide (Vercel + Render + Managed MySQL):** [DEPLOYMENT.md](DEPLOYMENT.md)
-- [Architecture](file:///c:/Users/prana/OneDrive/Desktop/UNIVERSAL-AI-LEARNING/docs/architecture.md)
-- [Database Design](file:///c:/Users/prana/OneDrive/Desktop/UNIVERSAL-AI-LEARNING/docs/database-design.md)
-- [API Contract Plan](file:///c:/Users/prana/OneDrive/Desktop/UNIVERSAL-AI-LEARNING/docs/api-contract-plan.md)
-- [Security Plan](file:///c:/Users/prana/OneDrive/Desktop/UNIVERSAL-AI-LEARNING/docs/security-plan.md)
-- [Development Status](file:///c:/Users/prana/OneDrive/Desktop/UNIVERSAL-AI-LEARNING/docs/development-status.md)
-- [AI Engine & Prompts](file:///c:/Users/prana/OneDrive/Desktop/UNIVERSAL-AI-LEARNING/docs/ai-engine.md)
-- [Examination Engine](file:///c:/Users/prana/OneDrive/Desktop/UNIVERSAL-AI-LEARNING/docs/exam-engine.md)
-- [Planner & Analytics](file:///c:/Users/prana/OneDrive/Desktop/UNIVERSAL-AI-LEARNING/docs/planner-and-analytics.md)
-- [Notifications, Motivation & Admin](file:///c:/Users/prana/OneDrive/Desktop/UNIVERSAL-AI-LEARNING/docs/notifications-motivation-admin.md)
+* [Production Deployment Guide](DEPLOYMENT.md)
+* [Architecture](docs/architecture.md)
+* [Database Design](docs/database-design.md)
+* [API Contract Plan](docs/api-contract-plan.md)
+* [Security Plan](docs/security-plan.md)
+* [AI Engine & Prompts](docs/ai-engine.md)
+* [Examination Engine](docs/exam-engine.md)
+* [Planner & Analytics](docs/planner-and-analytics.md)
+* [Notifications, Motivation & Admin](docs/notifications-motivation-admin.md)
