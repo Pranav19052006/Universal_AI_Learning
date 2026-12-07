@@ -37,7 +37,7 @@ You can either import [`render.yaml`](render.yaml) as a **Render Blueprint**, or
 |---|---|
 | **Root Directory** | `.` *(leave empty / repository root)* |
 | **Runtime** | `Node` *(Node 22 via `.nvmrc`)* |
-| **Build Command** | `npm ci && npm run build:shared && npm --workspace=@universal-ai-learning/server run prisma:generate && npm run build:server` |
+| **Build Command** | `npm ci --include=dev && npm run build:shared && npm --workspace=@universal-ai-learning/server run prisma:generate && npm run build:server` |
 | **Pre-Deploy Command** *(optional)* | `npm --workspace=@universal-ai-learning/server run prisma:migrate:deploy` |
 | **Start Command** | `npm --workspace=@universal-ai-learning/server run start` |
 | **Health Check Path** | `/api/v1/health` |

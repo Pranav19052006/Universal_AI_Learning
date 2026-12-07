@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     rootDir: .
-    buildCommand: npm ci && npm run build:shared && npm --workspace=@universal-ai-learning/server run prisma:generate && npm run build:server
+    buildCommand: npm ci --include=dev && npm run build:shared && npm --workspace=@universal-ai-learning/server run prisma:generate && npm run build:server
     preDeployCommand: npm --workspace=@universal-ai-learning/server run prisma:migrate:deploy
     startCommand: npm --workspace=@universal-ai-learning/server run start
     healthCheckPath: /api/v1/health
