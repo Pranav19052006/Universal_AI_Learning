@@ -31,6 +31,9 @@ jobs:
           npm --workspace=@universal-ai-learning/server run prisma:validate
           npm --workspace=@universal-ai-learning/server run prisma:generate
 
+      - name: Build shared contracts package
+        run: npm run build:shared
+
       - name: Run TypeScript checks across all workspaces
         run: npm run typecheck
 
