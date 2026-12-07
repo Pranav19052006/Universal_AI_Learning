@@ -5,6 +5,7 @@ import {
   UserStatus,
 } from '@universal-ai-learning/shared';
 import type { NextFunction, Request, Response } from 'express';
+import { isAllowedOrigin } from '../config/cors';
 import { env } from '../config/env';
 import { logger } from '../config/logger';
 import { authRepository } from '../repositories/auth.repository';
@@ -312,7 +313,7 @@ export function csrfCookieGuard(
   }
 
   const origin = req.header('Origin');
-  if (origin && !env.corsOrigins.includes(origin)) {
+  if (origin && !isAllowedOrigin(origin)) {
     next(
       new AppError(
         403,
