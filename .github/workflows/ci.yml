@@ -25,6 +25,8 @@ jobs:
         run: npm ci
 
       - name: Validate and generate Prisma Client
+        env:
+          DATABASE_URL: mysql://ci:ci@localhost:3306/universal_ai_learning
         run: |
           npm --workspace=@universal-ai-learning/server run prisma:validate
           npm --workspace=@universal-ai-learning/server run prisma:generate
@@ -33,6 +35,8 @@ jobs:
         run: npm run typecheck
 
       - name: Build shared, server, and web packages
+        env:
+          DATABASE_URL: mysql://ci:ci@localhost:3306/universal_ai_learning
         run: npm run build
 
       - name: Run mobile unit tests
