@@ -1,3 +1,5 @@
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { ContentSourceMethod, ResourceType } from '@prisma/client';
 import JSZip from 'jszip';
 import mammoth from 'mammoth';
@@ -75,8 +77,14 @@ export async function extractPdfPages(
   buffer: Buffer,
 ): Promise<DocumentExtractionOutcome> {
   const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const standardFontsDir = path.join(
+    path.dirname(require.resolve('pdfjs-dist/package.json')),
+    'standard_fonts',
+  );
+  const standardFontDataUrl = pathToFileURL(`${standardFontsDir}${path.sep}`).href;
   const loadingTask = pdfjs.getDocument({
     data: new Uint8Array(buffer),
+    standardFontDataUrl,
     useWorkerFetch: false,
     isEvalSupported: false,
     verbosity: 0,

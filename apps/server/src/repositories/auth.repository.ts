@@ -424,9 +424,18 @@ export class AuthRepository {
     metadataJson?: Prisma.InputJsonValue;
   }): Promise<void> {
     try {
+      let validUserId: string | undefined;
+      if (params.userId) {
+        const userRow = await prisma.user.findUnique({
+          where: { id: params.userId },
+          select: { id: true },
+        });
+        validUserId = userRow?.id;
+      }
+
       await prisma.auditEvent.create({
         data: {
-          userId: params.userId,
+          userId: validUserId,
           action: params.action,
           resourceType: params.resourceType,
           resourceId: params.resourceId,

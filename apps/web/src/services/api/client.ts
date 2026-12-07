@@ -8,9 +8,25 @@ import {
 } from '@universal-ai-learning/shared';
 import { getOrCreateWebDeviceId } from '../../lib/deviceWorkspace';
 
-export const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5000/api/v1'
-).replace(/\/+$/, '');
+function resolveWebApiBaseUrl(): string {
+  const configured = import.meta.env.VITE_API_BASE_URL?.trim();
+  if (configured) {
+    return configured.replace(/\/+$/, '');
+  }
+  if (
+    import.meta.env.PROD &&
+    typeof window !== 'undefined' &&
+    window.location.hostname !== 'localhost' &&
+    window.location.hostname !== '127.0.0.1'
+  ) {
+    console.error(
+      'VITE_API_BASE_URL is not configured for production deployment. Set it in Vercel Environment Variables.',
+    );
+  }
+  return 'http://localhost:5000/api/v1';
+}
+
+export const API_BASE_URL = resolveWebApiBaseUrl();
 
 const ACCESS_TOKEN_STORAGE_KEY = 'ual_access_token_v1';
 export const AUTH_SESSION_EXPIRED_EVENT = 'ual-auth-session-expired';

@@ -95,7 +95,7 @@ npm run dev
 
 ### Option B — Separate PowerShell Terminals
 ```powershell
-# Terminal 1 — Backend API (default PORT=4000 -> http://localhost:4000/api/v1)
+# Terminal 1 — Backend API (default PORT=5000 -> http://localhost:5000/api/v1)
 npm run dev:server
 
 # Terminal 2 — Web Frontend (Vite -> http://localhost:5173)
@@ -107,12 +107,12 @@ npm run dev:mobile
 
 ### Key Local URLs
 - **Web Application:** `http://localhost:5173`
-- **Backend API Base:** `http://localhost:4000/api/v1`
-- **Backend Health Check:** `http://localhost:4000/api/v1/health`
+- **Backend API Base:** `http://localhost:5000/api/v1`
+- **Backend Health Check:** `http://localhost:5000/api/v1/health`
 
 ### Android Networking Rules
-- **Android Emulator:** Uses `http://10.0.2.2:4000/api/v1` by default in development.
-- **Physical Android Device on LAN:** Set `EXPO_PUBLIC_API_BASE_URL=http://<YOUR_PC_LAN_IP>:4000/api/v1` before running `npm run dev:mobile`.
+- **Android Emulator:** Uses `http://10.0.2.2:5000/api/v1` by default in development.
+- **Physical Android Device on LAN:** Set `EXPO_PUBLIC_API_BASE_URL=http://<YOUR_PC_LAN_IP>:5000/api/v1` before running `npm run dev:mobile`.
 - **Production Builds:** `EXPO_PUBLIC_API_BASE_URL` **must** be set to a deployed `https://` API URL (non-dev builds throw an error if omitted).
 
 ---
@@ -168,8 +168,9 @@ npx eas-cli build --platform android --profile production  # Play Store AAB
 
 ---
 
-## 9. Documentation Index
+## 9. Production Deployment & Documentation Index
 
+- **Production Deployment Guide (Vercel + Render + Managed MySQL):** [DEPLOYMENT.md](DEPLOYMENT.md)
 - [Architecture](file:///c:/Users/prana/OneDrive/Desktop/UNIVERSAL-AI-LEARNING/docs/architecture.md)
 - [Database Design](file:///c:/Users/prana/OneDrive/Desktop/UNIVERSAL-AI-LEARNING/docs/database-design.md)
 - [API Contract Plan](file:///c:/Users/prana/OneDrive/Desktop/UNIVERSAL-AI-LEARNING/docs/api-contract-plan.md)

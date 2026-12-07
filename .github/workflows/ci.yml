@@ -1,0 +1,49 @@
+name: CI Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Typecheck, Build & Unit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate and generate Prisma Client
+        run: |
+          npm --workspace=@universal-ai-learning/server run prisma:validate
+          npm --workspace=@universal-ai-learning/server run prisma:generate
+
+      - name: Run TypeScript checks across all workspaces
+        run: npm run typecheck
+
+      - name: Build shared, server, and web packages
+        run: npm run build
+
+      - name: Run mobile unit tests
+        run: npm --workspace=@universal-ai-learning/mobile run test
+
+      - name: Run server unit tests (DB-free unit suites)
+        env:
+          NODE_ENV: test
+        run: |
+          npm --workspace=@universal-ai-learning/server exec vitest run \
+            src/__tests__/health.test.ts \
+            src/__tests__/catalog.test.ts \
+            src/__tests__/studentContentStandard.test.ts \
+            src/__tests__/multiAiProviders.test.ts

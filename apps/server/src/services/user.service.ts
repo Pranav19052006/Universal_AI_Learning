@@ -12,6 +12,7 @@ import type {
   UserProfileSummary,
   UserSettingsDTO,
 } from '@universal-ai-learning/shared';
+import { env } from '../config/env';
 import { detectImageExtensionFromMagicBytes } from '../middleware/upload';
 import { authRepository } from '../repositories/auth.repository';
 import { userRepository } from '../repositories/user.repository';
@@ -19,7 +20,7 @@ import { AppError } from '../utils/AppError';
 import { hashPassword, verifyPassword } from '../utils/crypto';
 import { mapProfileDto, mapUserDto, type RequestMeta } from './auth.service';
 
-export const AVATAR_UPLOAD_DIR = path.resolve(process.cwd(), 'uploads/avatars');
+export const AVATAR_UPLOAD_DIR = path.resolve(env.uploadRoot, 'avatars');
 
 export class UserService {
   async getMe(userId: string): Promise<{

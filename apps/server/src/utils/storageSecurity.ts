@@ -2,11 +2,12 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { ResourceType } from '@prisma/client';
 import JSZip from 'jszip';
+import { env } from '../config/env';
 import { AppError } from './AppError';
 
 export const RESOURCE_UPLOAD_ROOT = path.resolve(
-  process.cwd(),
-  'uploads/resources',
+  env.uploadRoot,
+  'resources',
 );
 
 export interface VerifiedFileSignature {

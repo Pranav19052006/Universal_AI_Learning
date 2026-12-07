@@ -19,7 +19,7 @@ function setRefreshCookie(
   res.cookie(REFRESH_COOKIE_NAME, refreshToken, {
     httpOnly: true,
     secure: env.cookieSecure,
-    sameSite: 'lax',
+    sameSite: env.cookieSecure ? 'none' : 'lax',
     path: `${env.apiPrefix}/auth`,
     expires: expiresAt,
   });
@@ -29,7 +29,7 @@ function clearRefreshCookie(res: Response): void {
   res.clearCookie(REFRESH_COOKIE_NAME, {
     httpOnly: true,
     secure: env.cookieSecure,
-    sameSite: 'lax',
+    sameSite: env.cookieSecure ? 'none' : 'lax',
     path: `${env.apiPrefix}/auth`,
   });
 }

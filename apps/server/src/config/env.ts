@@ -62,6 +62,7 @@ const envSchema = z.object({
   STT_GROQ_MODEL: z.string().default('whisper-large-v3-turbo'),
   STT_GEMINI_MODEL: z.string().optional(),
   FFMPEG_PATH: z.string().optional(),
+  UPLOAD_ROOT: z.string().optional(),
   AI_DEFAULT_PROVIDER: z.enum(['gemini', 'groq', 'openrouter']).optional(),
   GEMINI_API_KEY: z.string().optional(),
   GEMINI_DEFAULT_MODEL: z.string().default('gemini-3.5-flash'),
@@ -96,6 +97,9 @@ if (!parsed.success) {
 const raw = parsed.data;
 
 if (raw.NODE_ENV === 'production') {
+  if (!raw.DATABASE_URL?.trim()) {
+    throw new Error('DATABASE_URL is required in production.');
+  }
   if (!raw.JWT_ACCESS_SECRET || raw.JWT_ACCESS_SECRET.length < 32) {
     throw new Error('JWT_ACCESS_SECRET (min 32 chars) is required in production.');
   }
@@ -111,9 +115,9 @@ export const env = {
   port: raw.PORT,
   apiPrefix: raw.API_PREFIX,
   corsOrigins: raw.CORS_ORIGIN.split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean),
-  webAppUrl: raw.WEB_APP_URL,
+  webAppUrl: raw.WEB_APP_URL.trim().replace(/\/+$/, ''),
   databaseUrl: raw.DATABASE_URL?.trim() || undefined,
   jwtAccessSecret:
     raw.JWT_ACCESS_SECRET?.trim() ||
@@ -151,6 +155,8 @@ export const env = {
   },
   maxResourceFileBytes: raw.MAX_RESOURCE_FILE_BYTES,
   maxMediaFileBytes: raw.MAX_MEDIA_FILE_BYTES,
+  uploadRoot:
+    raw.UPLOAD_ROOT?.trim() || path.resolve(process.cwd(), 'uploads'),
   stt: {
     provider: raw.STT_PROVIDER,
     groqWhisperModel: raw.STT_GROQ_MODEL,
