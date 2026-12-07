@@ -14,7 +14,8 @@ const SERVER_URL_OVERRIDE_KEY = 'ual_mobile_api_base_override';
 let runtimeUrlOverride: string | null = null;
 
 export function normalizeApiBaseUrl(raw: string): string {
-  return raw.trim().replace(/\/+$/, '');
+  const clean = raw.trim().replace(/\/+$/, '');
+  return clean.endsWith('/api/v1') ? clean : `${clean}/api/v1`;
 }
 
 export function resolveMobileApiBaseUrl(): string {

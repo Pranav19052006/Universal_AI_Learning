@@ -11,7 +11,8 @@ import { getOrCreateWebDeviceId } from '../../lib/deviceWorkspace';
 function resolveWebApiBaseUrl(): string {
   const configured = import.meta.env.VITE_API_BASE_URL?.trim();
   if (configured) {
-    return configured.replace(/\/+$/, '');
+    const clean = configured.replace(/\/+$/, '');
+    return clean.endsWith('/api/v1') ? clean : `${clean}/api/v1`;
   }
   if (
     import.meta.env.PROD &&
